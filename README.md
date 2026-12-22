@@ -119,5 +119,5 @@ python3 scripts/color_stats.py --library ./library/2026 --out color_stats.json
 ## 版权
 
 - 本仓库的代码、文档、模板、色板与预览图：MIT，© 2026 4zyz4（见 [LICENSE](LICENSE)）。
-- 《明日方舟：终末地》及其角色、标志、原始美术资源版权归 **Hypergryph（鹰角网络）** 所有。本项目是**非官方**的风格学习 / 同人创作参考，与鹰角无关联、未获授权。
+- 《明日方舟：终末地》及其角色、标志、原始美术资源版权归 **Hypergryph（鹰角网络）** 所有。本项目是**非官方**的风格学习 / 同人创作参考，与鹰角无关联、未获授权。完整声明见 [NOTICE.md](NOTICE.md)。
 - 请勿商用官方素材、勿二次分发图库、勿冒充官方发布。模板里的品牌标（`FIELD NOTES`、`STUDY / ARCHIVE` 等）与示例文案均为虚构占位。
