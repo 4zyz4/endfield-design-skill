@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>终末地风格 KV 模板 · R&D BULLETIN（kv-classic）</title>
+<!--
+  kv-classic.html — 终末地风格 S1「研发通讯 / 蓝图栏目」横版 KV 模板（1920×1080）
+  ─────────────────────────────────────────────────────────────
+  切换主题：给 stage 元素改 data-theme="classic" | "red" | "terminal"（或 URL 加 ?theme=red）
+  替换文案：搜索【替换】注释，改 .ghost / .kicker / .title / .submeta / .foot 即可
+  替换主视觉：把 iso-wrap 整块换成 <img class="iso" src="../assets/你的图.png" alt="">
+  配色 token：见 .stage 与各 data-theme 块，色板来源见 ../references/palette.md
+  版权：模板内品牌/文案均为虚构占位（FIELD NOTES），非官方；请勿贴官方 Logo 冒充官方
+-->
+<style>
+  :root{
+    --cjk:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --en:"Arial Black","Archivo Black","Liberation Sans Narrow",Impact,"Noto Sans CJK SC",sans-serif;
+    --mono:"DejaVu Sans Mono","JetBrains Mono",Consolas,ui-monospace,monospace;
+    --ink:#0F0F0F;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#101010}
+  body{display:flex;justify-content:center}
+
+  /* ───────────── 舞台与主题变量 ───────────── */
+  .stage{
+    /* classic：白纸 + 信号黄 */
+    --bg:linear-gradient(180deg,#FAFAF8 0%,#EFEFEC 100%);
+    --grid:rgba(15,15,15,.05);
+    --ghost-line:rgba(15,15,15,.42);
+    --ghost-stroke:rgba(15,15,15,.24);
+    --band-bg:
+      radial-gradient(70% 120% at 0% 100%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 55%),
+      radial-gradient(60% 100% at 100% 0%, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 60%),
+      linear-gradient(180deg,#FCFA6B 0%,#FAF500 12%,#F6EF00 48%,#EFE700 82%,#F8F26A 100%);
+    --band-grid:rgba(15,15,15,.085);
+    --title:#0F0F0F;
+    --bracket:#F2E900;
+    --kicker-bg:#0F0F0F;
+    --kicker-fg:#FFFFFF;
+    --meta:#222222;
+    --meta-soft:#4A4A4A;
+    --foot:#1A1A1A;
+    --foot-soft:#555555;
+    --foot-rule:rgba(15,15,15,.28);
+    --ring:rgba(15,15,15,.13);
+    --edge:#F5EF00;
+    --iso-filter:none;
+    --iso-opacity:1;
+    --dots:rgba(15,15,15,.22);
+    --plate:#FAFAF8;
+    position:relative;width:1920px;height:1080px;flex:none;overflow:hidden;
+    background:var(--bg);color:var(--ink);font-family:var(--cjk);
+  }
+
+  /* red：危机红黑变体（S3 气质） */
+  .stage[data-theme="red"]{
+    --bg:radial-gradient(120% 130% at 50% 30%,#26080B 0%,#120405 55%,#060202 100%);
+    --grid:rgba(255,255,255,.04);
+    --ghost-line:rgba(255,255,255,.22);
+    --ghost-stroke:rgba(255,255,255,.26);
+    --band-bg:
+      radial-gradient(70% 120% at 0% 100%, rgba(255,90,90,.28) 0%, rgba(255,90,90,0) 55%),
+      linear-gradient(180deg,#DE3341 0%,#C7222F 30%,#A62129 74%,#6E0C17 100%);
+    --band-grid:rgba(0,0,0,.16);
+    --title:#FFFFFF;
+    --kicker-bg:#0F0F0F; --kicker-fg:#FFFFFF;
+    --meta:#F4DBDC; --meta-soft:#D9B6B8;
+    --foot:#F1E7E7; --foot-soft:#B9A2A3;
+    --foot-rule:rgba(255,255,255,.24);
+    --ring:rgba(255,255,255,.15);
+    --edge:#EA0737;
+    --iso-filter:grayscale(1) invert(1) contrast(1.3) brightness(1.06);
+    --iso-opacity:.92;
+    --dots:rgba(255,255,255,.25);
+    --plate:#160608;
+  }
+  /* terminal：暗色终端变体（S2 气质） */
+  .stage[data-theme="terminal"]{
+    --bg:linear-gradient(180deg,#0B0B0B 0%,#060606 100%);
+    --grid:rgba(255,255,255,.035);
+    --ghost-line:rgba(244,225,24,.34);
+    --ghost-stroke:rgba(244,225,24,.36);
+    --band-bg:linear-gradient(180deg,#151411 0%,#0C0C0B 52%,#11100D 100%);
+    --band-grid:rgba(255,255,255,.05);
+    --title:#F4E118;
+    --kicker-bg:#F4E118; --kicker-fg:#0F0F0F;
+    --meta:#C9C9C6; --meta-soft:#8F8F8C;
+    --foot:#DADAD6; --foot-soft:#8B8B88;
+    --foot-rule:rgba(255,255,255,.2);
+    --ring:rgba(255,255,255,.12);
+    --edge:#F4E118;
+    --iso-filter:grayscale(1) invert(1) contrast(1.12) brightness(1.1);
+    --iso-opacity:.96;
+    --dots:rgba(255,255,255,.22);
+    --plate:#0E0E0D;
+  }
+
+  /* ───────────── 纸面网格 / 点阵 ───────────── */
+  .grid-layer{
+    position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:96px 96px;background-position:0 1080px;
+  }
+  .grid-layer::after{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(var(--grid) 2px,transparent 2px),
+      linear-gradient(90deg,var(--grid) 2px,transparent 2px);
+    background-size:480px 480px;opacity:.9;
+  }
+  .dot-layer{
+    position:absolute;left:0;right:0;bottom:0;height:250px;z-index:1;pointer-events:none;
+    background-image:radial-gradient(var(--dots) 1.5px,transparent 1.7px);
+    background-size:13px 13px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 55%,transparent 82%);
+            mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 55%,transparent 82%);
+    opacity:.6;
+  }
+
+  /* ───────────── 幽灵英文大字（背景肌理） ───────────── */
+  .ghost{
+    position:absolute;top:-24px;left:438px;margin:0;z-index:0;
+    font:900 300px/1 var(--en);letter-spacing:-.035em;white-space:nowrap;
+    color:transparent;
+    background-image:repeating-linear-gradient(128deg,var(--ghost-line) 0 3.5px,transparent 3.5px 12px);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-stroke:2.5px var(--ghost-stroke);
+    user-select:none;pointer-events:none;
+  }
+
+  /* ───────────── 顶栏 ───────────── */
+  .top{
+    position:absolute;left:0;right:0;top:0;height:236px;z-index:5;
+    display:flex;align-items:flex-start;justify-content:space-between;
+    padding:38px 66px 0 70px;
+  }
+  .brand{display:flex;align-items:center;gap:16px}
+  .brand-mark{
+    width:74px;height:74px;background:var(--ink);color:#fff;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    font:900 30px/1 var(--en);letter-spacing:-.04em;flex:none;
+  }
+  .brand-mark::after{
+    content:"";position:absolute;left:0;right:0;bottom:-9px;height:7px;
+    background:linear-gradient(90deg,#F82CA9 0 25%,#5EFECF 25% 50%,#FAFA3F 50% 75%,#0F0F0F 75% 100%);
+  }
+  .brand-text{display:flex;flex-direction:column;gap:4px;color:var(--foot)}
+  .brand-text b{font:900 34px/1 var(--cjk);letter-spacing:.06em}
+  .brand-text span{font:700 12.5px/1 var(--mono);letter-spacing:.2em;color:var(--foot-soft)}
+  .top-meta{
+    text-align:right;font:700 14px/1.7 var(--mono);letter-spacing:.16em;
+    color:var(--foot-soft);padding:12px 18px 12px 22px;
+    background:var(--plate);border-left:7px solid var(--ink);
+  }
+  .stage[data-theme="red"] .top-meta{border-left-color:#EA0737}
+  .stage[data-theme="terminal"] .top-meta{border-left-color:#F4E118}
+  .top-meta b{color:var(--foot);font-weight:700}
+  .top-meta .mk{display:inline-block;width:9px;height:9px;background:var(--ink);margin-right:8px;vertical-align:0}
+  .top-meta .mk.y{background:#F2E900;border:2px solid var(--ink);box-sizing:content-box}
+  .stage[data-theme="red"] .top-meta .mk{background:#fff}
+  .stage[data-theme="terminal"] .top-meta .mk{background:#F4E118}
+  .stage[data-theme="terminal"] .top-meta .mk.y{background:transparent;border-color:#F4E118}
+
+  /* ───────────── 信号色主带 ───────────── */
+  .band{
+    position:absolute;left:0;right:0;top:236px;height:596px;z-index:2;
+    background:var(--band-bg);overflow:hidden;
+  }
+  .band::before{ /* 带内网格 */
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(var(--band-grid) 2px,transparent 2px),
+      linear-gradient(90deg,var(--band-grid) 2px,transparent 2px);
+    background-size:96px 96px;background-position:0 0;
+  }
+  .stage[data-theme="terminal"] .band{
+    box-shadow:inset 0 10px 0 #F4E118, inset 0 -10px 0 #F4E118;
+  }
+  .stage[data-theme="terminal"] .band::after{ /* 扫描线 */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.055) 0 1px,transparent 1px 5px);
+  }
+  .stage[data-theme="red"] .band::after{ /* 半调红网渐隐 */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(0,0,0,.34) 1.6px,transparent 1.8px);
+    background-size:9px 9px;
+    -webkit-mask-image:linear-gradient(115deg,transparent 55%,#000 100%);
+            mask-image:linear-gradient(115deg,transparent 55%,#000 100%);
+  }
+
+  /* 背景同心圆 + 准星 */
+  .rings{position:absolute;right:-90px;top:-160px;width:960px;height:960px;z-index:1;pointer-events:none}
+
+  /* 标题区 */
+  .head{position:absolute;left:62px;top:66px;z-index:5}
+  .kicker-row{display:flex;align-items:center;gap:0;position:relative}
+  .chip{display:flex;flex-direction:column;gap:5px;margin-right:8px}
+  .chip i{display:block;width:10px;height:12px}
+  .chip i:nth-child(1){background:#F82CA9}
+  .chip i:nth-child(2){background:#5EFECF}
+  .chip i:nth-child(3){background:#FAFA3F;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+  .kicker{
+    position:relative;background:var(--kicker-bg);color:var(--kicker-fg);
+    font:900 58px/1 var(--cjk);letter-spacing:.03em;
+    padding:13px 30px 17px 30px;
+  }
+  .kicker-badge{
+    position:absolute;right:-23px;top:-21px;width:52px;height:52px;border-radius:50%;
+    background:#F8F200;border:4px solid var(--ink);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;gap:3px;
+  }
+  .kicker-badge i{display:block;width:4px;height:16px;background:var(--ink)}
+  .stage[data-theme="red"] .kicker-badge{background:#fff;border-color:#0F0F0F}
+  .stage[data-theme="red"] .kicker-badge i{background:#0F0F0F}
+  .stage[data-theme="terminal"] .kicker-badge{background:#0F0F0F;border-color:#F4E118}
+  .stage[data-theme="terminal"] .kicker-badge i{background:#F4E118}
+  .colon{
+    font:900 92px/1 var(--cjk);color:var(--title);margin-left:22px;
+    transform:translateY(-8px);letter-spacing:0;
+  }
+  .title{
+    margin:28px 0 0 8px;font:900 246px/0.9 var(--cjk);letter-spacing:-.045em;
+    color:var(--title);white-space:nowrap;display:flex;align-items:baseline;
+  }
+  .title .br{
+    font-family:var(--cjk);font-weight:500;color:var(--bracket);
+    font-size:.94em;line-height:.9;display:inline-block;
+    transform:translateY(-.02em);
+  }
+  /* classic：括号做成“黄芯黑边”的中空符号 */
+  .stage[data-theme="classic"] .title .br{
+    color:#FBF500;
+    -webkit-text-stroke:10px #0F0F0F;
+    paint-order:stroke fill;
+  }
+  .stage[data-theme="red"] .title .br,.stage[data-theme="terminal"] .title .br{
+    -webkit-text-stroke:0;color:var(--bracket);font-weight:700;
+  }
+  .submeta{
+    display:flex;align-items:center;gap:14px;margin:46px 0 0 16px;
+    font:700 18px/1 var(--mono);letter-spacing:.2em;color:var(--meta);
+  }
+  .checker{
+    width:38px;height:24px;flex:none;
+    background:
+      conic-gradient(var(--meta) 25%,transparent 0 50%,var(--meta) 0 75%,transparent 0) 0 0/12px 12px;
+    opacity:.9;
+  }
+  .submeta-lines{
+    margin:12px 0 0 16px;display:flex;flex-direction:column;gap:6px;
+    font:700 13.5px/1 var(--mono);letter-spacing:.18em;color:var(--meta-soft);
+  }
+  .submeta-lines .bar{letter-spacing:-.05em;color:var(--meta)}
+
+  /* ───────────── 等距技术图解（可溢出黄带） ───────────── */
+  .iso-wrap{
+    position:absolute;right:36px;top:118px;width:786px;z-index:4;
+    filter:var(--iso-filter);opacity:var(--iso-opacity);pointer-events:none;
+  }
+  .iso-wrap svg,.iso-wrap img.iso{display:block;width:100%;height:auto;overflow:visible}
+  .iso-wrap svg text{font-family:var(--mono)}
+
+  /* 右侧竖排书脊字 */
+  .spine{
+    position:absolute;right:22px;top:262px;z-index:5;
+    writing-mode:vertical-rl;
+    font:700 15px/1 var(--mono);letter-spacing:.34em;color:var(--meta-soft);
+    opacity:.9;
+  }
+  .spine b{color:var(--meta);font-weight:700}
+
+  /* 小标签块（带内左下） */
+  .band-note{
+    position:absolute;left:80px;bottom:24px;z-index:6;
+    font:700 13px/1 var(--mono);letter-spacing:.2em;color:var(--meta-soft);
+    display:flex;align-items:center;gap:12px;
+  }
+  .band-note::before{content:"";width:54px;height:2px;background:var(--meta-soft)}
+
+  /* ───────────── 底部纸面区 ───────────── */
+  .foot{
+    position:absolute;left:0;right:0;top:832px;height:248px;z-index:5;
+    display:flex;justify-content:space-between;align-items:flex-start;
+    padding:34px 70px 0 70px;
+  }
+  .foot-col{display:flex;flex-direction:column;gap:9px}
+  .foot-col.right{text-align:right;align-items:flex-end}
+  .foot-k{
+    font:700 13.5px/1 var(--mono);letter-spacing:.2em;color:var(--foot);
+    display:flex;align-items:center;gap:10px;
+  }
+  .foot-col.right .foot-k{flex-direction:row-reverse}
+  .foot-k i{display:inline-block;width:11px;height:11px;background:var(--edge);border:2px solid var(--ink)}
+  .stage[data-theme="red"] .foot-k i,.stage[data-theme="terminal"] .foot-k i{border-color:var(--foot)}
+  .foot-line{font:500 14px/1.7 var(--mono);letter-spacing:.13em;color:var(--foot-soft)}
+  .foot-line b{color:var(--foot);font-weight:700}
+  .foot-rule{
+    position:absolute;left:70px;right:70px;top:0;height:2px;background:var(--foot-rule);
+  }
+  .foot-rule::before{
+    content:"";position:absolute;left:0;top:-4px;width:120px;height:10px;background:var(--ink);
+  }
+  .stage[data-theme="red"] .foot-rule::before,.stage[data-theme="terminal"] .foot-rule::before{background:var(--edge)}
+
+  /* 比例尺标注（底栏中部） */
+  .scale{
+    position:absolute;left:50%;top:44px;transform:translateX(-58%);z-index:6;
+    display:flex;flex-direction:column;gap:8px;align-items:flex-start;
+  }
+  .scale-bar{
+    width:300px;height:16px;border:2.5px solid var(--foot);position:relative;
+    background:linear-gradient(90deg,var(--foot) 0 25%,transparent 25% 50%,var(--foot) 50% 75%,transparent 75%);
+  }
+  .scale-bar::after{
+    content:"";position:absolute;left:calc(25% - 1px);right:calc(25% - 1px);top:100%;height:8px;
+    border-left:2.5px solid var(--foot);border-right:2.5px solid var(--foot);
+  }
+  .scale-txt{font:700 12.5px/1 var(--mono);letter-spacing:.2em;color:var(--foot-soft);margin-top:6px}
+
+  /* 套准条（左下） */
+  .reg{position:absolute;left:0;bottom:0;z-index:7;display:flex;height:20px}
+  .reg i{display:block;width:78px;height:20px}
+  .reg i:nth-child(1){background:#F82CA9}
+  .reg i:nth-child(2){background:#5EFECF}
+  .reg i:nth-child(3){background:#FAFA3F}
+  .reg i:nth-child(4){background:#0F0F0F}
+  .stage[data-theme="terminal"] .reg i:nth-child(4){background:#F4E118}
+  /* 右缘色块 */
+  .edge{
+    position:absolute;right:0;bottom:0;width:46px;height:286px;z-index:6;background:var(--edge);
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;padding-bottom:26px;
+  }
+  .edge i{display:block;width:22px;height:5px;background:var(--ink)}
+  /* 底部右侧版权细条 */
+  .corner-mono{
+    position:absolute;right:66px;bottom:18px;z-index:7;
+    font:700 11.5px/1 var(--mono);letter-spacing:.22em;color:var(--foot-soft);
+  }
+</style>
+</head>
+<body>
+<section class="stage" data-theme="classic" id="stage">
+
+  <!-- 质感层 -->
+  <div class="grid-layer"></div>
+  <div class="dot-layer"></div>
+
+  <!-- 【替换 1】幽灵英文大字：换成你的主题词（6–9 个字母最佳，全大写） -->
+  <div class="ghost" aria-hidden="true">ENDFIELD</div>
+
+  <!-- 顶栏 -->
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark">FN</div>
+      <div class="brand-text">
+        <b>FIELD NOTES</b>
+        <span>// DESIGN ARCHIVE — VOL. 01</span>
+      </div>
+    </div>
+    <div class="top-meta">
+      <div><span class="mk"></span>DOC. NO. <b>FN-2026-0101</b>&nbsp;&nbsp;·&nbsp;&nbsp;SHEET <b>01 / 15</b>&nbsp;&nbsp;·&nbsp;&nbsp;REV. <b>C</b></div>
+      <div><span class="mk y"></span>ARKNIGHTS:ENDFIELD STYLE STUDY&nbsp;&nbsp;·&nbsp;&nbsp;FAN-MADE TEMPLATE</div>
+    </div>
+  </header>
+
+  <!-- 信号色主带 -->
+  <div class="band">
+    <svg class="rings" viewBox="0 0 960 960" aria-hidden="true">
+      <g fill="none" stroke="var(--ring)" stroke-width="2">
+        <circle cx="500" cy="470" r="440"/>
+        <circle cx="500" cy="470" r="360" stroke-dasharray="4 12"/>
+        <circle cx="500" cy="470" r="290"/>
+        <circle cx="500" cy="470" r="170"/>
+        <line x1="0" y1="470" x2="960" y2="470"/>
+        <line x1="500" y1="0" x2="500" y2="960"/>
+      </g>
+      <g fill="var(--ring)">
+        <circle cx="500" cy="30" r="6"/><circle cx="940" cy="470" r="6"/>
+        <circle cx="60" cy="470" r="6"/><circle cx="500" cy="910" r="6"/>
+      </g>
+      <g stroke="var(--ring)" stroke-width="2">
+        <line x1="500" y1="18" x2="500" y2="42"/><line x1="488" y1="30" x2="512" y2="30"/>
+        <line x1="928" y1="470" x2="952" y2="470"/><line x1="940" y1="458" x2="940" y2="482"/>
+      </g>
+    </svg>
+
+    <!-- 【替换 2】标题区 -->
+    <div class="head">
+      <div class="kicker-row">
+        <span class="chip" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="kicker">[ 全面测试 ]<span class="kicker-badge" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="colon">：</div>
+      </div>
+      <h1 class="title"><span class="br">[</span>研发通讯<span class="br">]</span></h1>
+      <div class="submeta">
+        <span class="checker" aria-hidden="true"></span>
+        <span>FIELD NOTES&nbsp;//&nbsp;R&amp;D BULLETIN</span>
+      </div>
+      <div class="submeta-lines">
+        <span class="bar">▪▪▪▪▪▪▪▪▪▪▪&nbsp; TECHNICAL BULLETIN 01</span>
+        <span>&gt;&gt; ENDFIELD &gt;&gt; \ USERS &gt;&gt;</span>
+      </div>
+    </div>
+
+    <div class="spine">TALOS-II&nbsp;&nbsp;///&nbsp;&nbsp;<b>FIELD NOTES</b>&nbsp;&nbsp;///&nbsp;&nbsp;R&amp;D BULLETIN</div>
+    <div class="band-note">FIG. 02&nbsp;&nbsp;FASTENER ASSEMBLY&nbsp;&nbsp;//&nbsp;&nbsp;REV. C</div>
+  </div>
+
+  <!-- 【替换 3】等距主视觉（整块换成 <img class="iso" src="../assets/xxx.png"> 即可） -->
+  <div class="iso-wrap">
+    <svg class="iso" viewBox="0 0 700 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="等距技术图解：夹具与螺栓">
+    <defs>
+      <pattern id="hatch" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="11" height="11" fill="none"/>
+        <line x1="0" y1="0" x2="0" y2="11" stroke="#111" stroke-width="2.2" opacity=".34"/>
+      </pattern>
+      <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse">
+        <circle cx="3" cy="3" r="1.7" fill="#111" opacity=".55"/>
+      </pattern>
+    </defs>
+    <circle cx="358" cy="322" r="252" fill="#FFF27A" opacity=".55"/>
+    <circle cx="358" cy="322" r="252" fill="url(#dots)" opacity=".5"/>
+    <polygon points="150,512 470,512 600,590 330,640 118,568" fill="#111" opacity=".07"/>
+    <polygon points="126.8,406.0 369.3,546.0 369.3,592.0 126.8,452.0" fill="#D8D8D4" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="126.8,406.0 369.3,546.0 369.3,592.0 126.8,452.0" fill="url(#hatch)" stroke="none" stroke-width="0" stroke-linejoin="round" />
+    <polygon points="542.5,446.0 369.3,546.0 369.3,592.0 542.5,492.0" fill="#EDEDEA" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="300.0,306.0 542.5,446.0 369.3,546.0 126.8,406.0" fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <line x1="293.1" y1="328.0" x2="163.2" y2="403.0" stroke="#111111" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <line x1="504.4" y1="450.0" x2="374.5" y2="525.0" stroke="#111111" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <ellipse cx="190.9" cy="403.0" rx="17" ry="9.8" fill="#1B1B1B"/>
+    <ellipse cx="190.9" cy="401.5" rx="10" ry="5.4" fill="#F4F4F1"/>
+    <ellipse cx="478.4" cy="449.0" rx="17" ry="9.8" fill="#1B1B1B"/>
+    <ellipse cx="478.4" cy="447.5" rx="10" ry="5.4" fill="#F4F4F1"/>
+    <ellipse cx="429.9" cy="477.0" rx="17" ry="9.8" fill="#1B1B1B"/>
+    <ellipse cx="429.9" cy="475.5" rx="10" ry="5.4" fill="#F4F4F1"/>
+    <polygon points="270.6,237.0 513.0,377.0 513.0,463.0 270.6,323.0" fill="#D2D2CE" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="270.6,237.0 513.0,377.0 513.0,463.0 270.6,323.0" fill="url(#hatch)" stroke="none" stroke-width="0" stroke-linejoin="round" />
+    <polygon points="542.5,360.0 513.0,377.0 513.0,463.0 542.5,446.0" fill="#EDEDEA" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="300.0,220.0 542.5,360.0 513.0,377.0 270.6,237.0" fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="339.8,443.0 369.3,460.0 369.3,546.0 339.8,529.0" fill="#CFCFCB" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="339.8,443.0 369.3,460.0 369.3,546.0 339.8,529.0" fill="url(#hatch)" stroke="none" stroke-width="0" stroke-linejoin="round" />
+    <polygon points="513.0,377.0 369.3,460.0 369.3,546.0 513.0,463.0" fill="#EDEDEA" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="513.0,377.0 369.3,460.0 369.3,546.0 513.0,463.0" fill="url(#hatch)" stroke="none" stroke-width="0" stroke-linejoin="round" />
+    <polygon points="483.6,360.0 513.0,377.0 369.3,460.0 339.8,443.0" fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <line x1="302.6" y1="238.5" x2="510.4" y2="358.5" stroke="#111111" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+    <polygon points="483.6,360.0 483.6,446.0 409.1,403.0" fill="#E9E9E5" stroke="#111111" stroke-width="4" stroke-linejoin="round" />
+    <line x1="483.6" y1="432.0" x2="423.0" y2="395.0" stroke="#111111" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+    <polygon points="196.1,268.0 220.3,282.0 220.3,460.0 196.1,446.0" fill="#D4D4D0" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="196.1,268.0 220.3,282.0 220.3,460.0 196.1,446.0" fill="url(#hatch)" stroke="none" stroke-width="0" stroke-linejoin="round" />
+    <polygon points="296.5,238.0 220.3,282.0 220.3,460.0 296.5,416.0" fill="#ECECE8" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="272.3,224.0 296.5,238.0 220.3,282.0 196.1,268.0" fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="229.0,225.0 253.2,239.0 253.2,263.0 229.0,249.0" fill="#CFCFCB" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="229.0,225.0 253.2,239.0 253.2,263.0 229.0,249.0" fill="url(#hatch)" stroke="none" stroke-width="0" stroke-linejoin="round" />
+    <polygon points="296.5,214.0 253.2,239.0 253.2,263.0 296.5,238.0" fill="#ECECE8" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="272.3,200.0 296.5,214.0 253.2,239.0 229.0,225.0" fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 251.7,192.5 L 315.4,192.5 L 315.4,446.5 A 31.8,18.4 0 0 1 251.7,446.5 Z" fill="#FAFAF8" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 286.7,210.5 L 315.4,192.5 L 315.4,446.5 A 31.8,18.4 0 0 1 286.7,464.8 Z" fill="#E0E0DC" stroke="none" opacity=".85"/>
+    <path d="M 251.7,430.5 A 31.8,18.4 0 0 0 315.4,430.5" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="251.7" y1="430.5" x2="251.7" y2="421.5" stroke="#111111" stroke-width="2.4"/>
+    <path d="M 251.7,413.5 A 31.8,18.4 0 0 0 315.4,413.5" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="251.7" y1="413.5" x2="251.7" y2="404.5" stroke="#111111" stroke-width="2.4"/>
+    <path d="M 251.7,396.5 A 31.8,18.4 0 0 0 315.4,396.5" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="251.7" y1="396.5" x2="251.7" y2="387.5" stroke="#111111" stroke-width="2.4"/>
+    <path d="M 251.7,379.5 A 31.8,18.4 0 0 0 315.4,379.5" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="251.7" y1="379.5" x2="251.7" y2="370.5" stroke="#111111" stroke-width="2.4"/>
+    <path d="M 251.7,362.5 A 31.8,18.4 0 0 0 315.4,362.5" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="251.7" y1="362.5" x2="251.7" y2="353.5" stroke="#111111" stroke-width="2.4"/>
+    <path d="M 251.7,345.5 A 31.8,18.4 0 0 0 315.4,345.5" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="251.7" y1="345.5" x2="251.7" y2="336.5" stroke="#111111" stroke-width="2.4"/>
+    <path d="M 251.7,328.5 A 31.8,18.4 0 0 0 315.4,328.5" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="251.7" y1="328.5" x2="251.7" y2="319.5" stroke="#111111" stroke-width="2.4"/>
+    <path d="M 251.7,311.5 A 31.8,18.4 0 0 0 315.4,311.5" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="251.7" y1="311.5" x2="251.7" y2="302.5" stroke="#111111" stroke-width="2.4"/>
+    <path d="M 251.7,294.5 A 31.8,18.4 0 0 0 315.4,294.5" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="251.7" y1="294.5" x2="251.7" y2="285.5" stroke="#111111" stroke-width="2.4"/>
+    <path d="M 251.7,277.5 A 31.8,18.4 0 0 0 315.4,277.5" fill="none" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="251.7" y1="277.5" x2="251.7" y2="268.5" stroke="#111111" stroke-width="2.4"/>
+    <polygon points="328.6,222.5 267.1,232.0 267.1,282.0 328.6,272.5" fill="#F1F1ED" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="267.1,232.0 222.0,206.0 222.0,256.0 267.1,282.0" fill="#DEDEDA" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="300.0,161.0 345.1,187.0 345.1,237.0 300.0,211.0" fill="#CFCFCB" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="345.1,187.0 328.6,222.5 328.6,272.5 345.1,237.0" fill="#F1F1ED" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="328.6,222.5 267.1,232.0 222.0,206.0 238.5,170.5 300.0,161.0 345.1,187.0" fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <ellipse cx="283.5" cy="196.5" rx="54.8" ry="31.6" fill="none" stroke="#111111" stroke-width="3"/>
+    <ellipse cx="283.5" cy="196.5" rx="29.3" ry="16.9" fill="#171717" stroke="#111111" stroke-width="4"/>
+    <ellipse cx="283.5" cy="198.5" rx="18.2" ry="10.5" fill="#FBFBF9" stroke="none"/>
+    <polygon points="260.2,305.0 284.4,319.0 284.4,497.0 260.2,483.0" fill="#D4D4D0" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="260.2,305.0 284.4,319.0 284.4,497.0 260.2,483.0" fill="url(#hatch)" stroke="none" stroke-width="0" stroke-linejoin="round" />
+    <polygon points="360.6,275.0 284.4,319.0 284.4,497.0 360.6,453.0" fill="#ECECE8" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="336.4,261.0 360.6,275.0 284.4,319.0 260.2,305.0" fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="293.1,262.0 317.3,276.0 317.3,300.0 293.1,286.0" fill="#CBCBC7" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="293.1,262.0 317.3,276.0 317.3,300.0 293.1,286.0" fill="url(#hatch)" stroke="none" stroke-width="0" stroke-linejoin="round" />
+    <polygon points="360.6,251.0 317.3,276.0 317.3,300.0 360.6,275.0" fill="#E6E6E2" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <polygon points="336.4,237.0 360.6,251.0 317.3,276.0 293.1,262.0" fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round" />
+    <path d="M 176.4,415.0 L 198.4,415.0 L 198.4,441.0 A 11.0,6.4 0 0 1 176.4,441.0 Z" fill="#FBFBF9" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 188.5,421.2 L 198.4,415.0 L 198.4,441.0 A 11.0,6.4 0 0 1 188.5,447.3 Z" fill="#DADAD6" stroke="none" opacity=".85"/>
+    <ellipse cx="187.4" cy="415.0" rx="11.0" ry="6.4" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+    <path d="M 293.3,482.5 L 315.4,482.5 L 315.4,508.5 A 11.0,6.4 0 0 1 293.3,508.5 Z" fill="#FBFBF9" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 305.4,488.7 L 315.4,482.5 L 315.4,508.5 A 11.0,6.4 0 0 1 305.4,514.8 Z" fill="#DADAD6" stroke="none" opacity=".85"/>
+    <ellipse cx="304.3" cy="482.5" rx="11.0" ry="6.4" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+    <path d="M 187.8,241.9 A 104.0,74.0 0 0 1 366.8,177.0" fill="none" stroke="#111111" stroke-width="31" stroke-linecap="butt"/>
+    <polygon points="345.8,203.7 402.9,205.5 387.9,150.3" fill="#111111" stroke="#111111" stroke-width="10" stroke-linejoin="round" />
+    <path d="M 187.8,241.9 A 104.0,74.0 0 0 1 366.8,177.0" fill="none" stroke="#F5E600" stroke-width="20" stroke-linecap="butt"/>
+    <polygon points="345.8,203.7 402.9,205.5 387.9,150.3" fill="#F5E600" stroke="#F5E600" stroke-width="1" stroke-linejoin="round" />
+    <path d="M 352.8,249.7 A 78.0,56.0 0 0 1 212.0,258.5" fill="none" stroke="#111111" stroke-width="29" stroke-linecap="butt"/>
+    <polygon points="238.5,237.2 183.2,222.7 185.5,279.8" fill="#111111" stroke="#111111" stroke-width="10" stroke-linejoin="round" />
+    <path d="M 352.8,249.7 A 78.0,56.0 0 0 1 212.0,258.5" fill="none" stroke="#F5E600" stroke-width="18" stroke-linecap="butt"/>
+    <polygon points="238.5,237.2 183.2,222.7 185.5,279.8" fill="#F5E600" stroke="#F5E600" stroke-width="1" stroke-linejoin="round" />
+    <line x1="92.0" y1="118.0" x2="92.0" y2="222.0" stroke="#1A1A1A" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 8" stroke-linecap="round" opacity=".8"/>
+    <line x1="600.0" y1="44.0" x2="600.0" y2="196.0" stroke="#1A1A1A" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 8" stroke-linecap="round" opacity=".8"/>
+    <line x1="600.0" y1="44.0" x2="560.0" y2="44.0" stroke="#1A1A1A" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 8" stroke-linecap="round" opacity=".8"/>
+    <polyline points="165.0,112.0 300.0,112.0 328.0,148.0 328.0,178.0" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <circle cx="150.0" cy="112.0" r="15" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+    <text x="150.0" y="117.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="700" fill="#111">1</text>
+    <text x="172.0" y="108.0" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" letter-spacing="2.2" fill="#111">TORQUE NUT</text>
+    <text x="172.0" y="127.0" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="12.5" letter-spacing="1.6" fill="#4A4A4A">M52 / 320 N·m</text>
+    <polyline points="625.0,104.0 592.0,104.0 560.0,118.0" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <circle cx="640.0" cy="104.0" r="15" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+    <text x="640.0" y="109.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="700" fill="#111">2</text>
+    <text x="618.0" y="108.0" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" letter-spacing="2.2" fill="#111">CLAMP ARM</text>
+    <text x="618.0" y="127.0" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="12.5" letter-spacing="1.6" fill="#4A4A4A">X-02 / STEEL 45#</text>
+    <polyline points="191.0,574.0 282.0,574.0 318.0,550.0" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <circle cx="176.0" cy="574.0" r="15" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+    <text x="176.0" y="579.5" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="700" fill="#111">3</text>
+    <text x="154.0" y="578.0" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" letter-spacing="2.2" fill="#111">AXIS BASE</text>
+    <text x="154.0" y="597.0" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="12.5" letter-spacing="1.6" fill="#4A4A4A">DATUM A ±0.02</text>
+    <g stroke="#111" stroke-width="2.6"><line x1="20" y1="642" x2="44" y2="642"/><line x1="32" y1="630" x2="32" y2="654"/></g>
+    <circle cx="32" cy="642" r="13" fill="none" stroke="#111" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- 底部纸面区 -->
+  <footer class="foot">
+    <div class="foot-rule"></div>
+    <div class="foot-col">
+      <div class="foot-k"><i></i>// DOCUMENT CONTROL</div>
+      <div class="foot-line">ISSUED BY <b>FIELD NOTES STUDIO</b>&nbsp;·&nbsp;FOR STYLE STUDY / FAN-MADE ONLY</div>
+      <div class="foot-line">NOT AFFILIATED WITH OR ENDORSED BY HYPERGRYPH</div>
+    </div>
+    <div class="scale" aria-hidden="true">
+      <div class="scale-bar"></div>
+      <div class="scale-txt">SCALE 1 : 2&nbsp;&nbsp;//&nbsp;&nbsp;UNIT mm</div>
+    </div>
+    <div class="foot-col right">
+      <div class="foot-k">SHEET 01 / 15<i></i></div>
+      <div class="foot-line"><b>END MINISTRATOR PROTOCOL</b>&nbsp;//&nbsp;CLASSIFIED DRAFT</div>
+      <div class="foot-line">PRINTED 2026.01.01&nbsp;&nbsp;·&nbsp;&nbsp;CMYK + SPOT Y14C</div>
+    </div>
+  </footer>
+  <div class="corner-mono">© 2026 FIELD NOTES — TEMPLATE v1.0&nbsp;&nbsp;·&nbsp;&nbsp;MADE FOR ENDFIELD-STYLE STUDY</div>
+
+  <!-- 套准色条 + 右缘色块 -->
+  <div class="reg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="edge" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</section>
+
+<script>
+  /* 可选：用 URL 参数切主题，如 kv-classic.html?theme=red 或 ?theme=terminal */
+  (function(){
+    var t = new URLSearchParams(location.search).get('theme');
+    if (t === 'red' || t === 'terminal' || t === 'classic') {
+      document.getElementById('stage').setAttribute('data-theme', t);
+    }
+  })();
+</script>
+</body>
+</html>

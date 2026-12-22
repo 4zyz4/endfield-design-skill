@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>终末地风格 干员档案卡模板（operator-card · 1080×1920）</title>
+<!--
+  operator-card.html — 终末地风格 S1 竖版「干员档案 / 人物档案」卡模板（1080×1920）
+  ─────────────────────────────────────────────────────────────
+  替换点（搜索【替换】）：
+   1. .band-title  → 栏目标题（如 干员档案 / 装备档案 / 行动档案）
+   2. .art         → 整块替换为角色立绘/拼贴：<img class="art-img" src="../assets/xxx.png">（透明底 PNG 最佳）
+   3. .tiles       → 四格信息条：图片格 / 编号格 交替
+   4. .name-cn / .name-en / .callsign / .quote / .bio → 姓名、英文、台词、正文
+   5. 主题色：改 .stage 的 --signal / --halftone 即可（黄→红→冰蓝 …，见 ../references/palette.md）
+  版权：模板内文字与图形均为虚构占位（FIELD NOTES），非官方；角色图请使用你有权使用的素材
+-->
+<style>
+  :root{
+    --cjk:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    --en:"Arial Black","Archivo Black","Liberation Sans Narrow",Impact,sans-serif;
+    --mono:"DejaVu Sans Mono","JetBrains Mono",Consolas,ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#151515}
+  body{display:flex;justify-content:center}
+
+  .stage{
+    --ink:#0F0F0F;
+    --paper:#F3F3F0;
+    --signal:#FFFF0E;
+    --signal-soft:#FFF15F;
+    --gray:#808282;
+    --slate:#404040;
+    --line:#C9C9C6;
+    --accent2:#4489DC;      /* 全息蓝点缀 */
+    --halftone:rgba(15,15,15,.5);
+    position:relative;width:1080px;height:1920px;flex:none;overflow:hidden;
+    background:var(--paper);color:var(--ink);font-family:var(--cjk);
+  }
+
+  /* ── 纸面：网格 + 噪点 ── */
+  .paper-grid{
+    position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(15,15,15,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(15,15,15,.045) 1px,transparent 1px);
+    background-size:72px 72px;background-position:-1px -1px;
+  }
+  .paper-grid::before{ /* 斜向折痕 */
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(107deg,transparent 0 31%,rgba(255,255,255,.55) 31.2%,rgba(15,15,15,.035) 31.6%,transparent 32.2%),
+      linear-gradient(74deg,transparent 0 71%,rgba(255,255,255,.5) 71.2%,rgba(15,15,15,.03) 71.5%,transparent 72%);
+    opacity:.8;
+  }
+  .paper-noise{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.055;mix-blend-mode:multiply}
+
+  /* ── 顶部黄色标题带 ── */
+  .band{
+    position:absolute;left:0;right:0;top:0;height:112px;z-index:4;
+    background:linear-gradient(180deg,#FFFE3A 0%,var(--signal) 45%,#F6EE00 100%);
+  }
+  .band::after{ /* 黄带右端斜纹装饰（避开右侧文字） */
+    content:"";position:absolute;right:0;top:0;width:150px;height:112px;
+    background:repeating-linear-gradient(128deg,rgba(15,15,15,.9) 0 4px,transparent 4px 16px);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 70%);
+            mask-image:linear-gradient(90deg,transparent 0,#000 70%);
+    opacity:.5;
+  }
+  .band-chip{
+    position:absolute;left:66px;top:14px;z-index:5;
+    background:var(--ink);color:#fff;padding:5px 12px 6px 12px;
+    font:700 17px/1 var(--mono);letter-spacing:.1em;
+  }
+  .band-title{
+    position:absolute;left:62px;top:46px;margin:0;z-index:5;
+    font:900 96px/1 var(--cjk);letter-spacing:-.03em;color:var(--ink);white-space:nowrap;
+  }
+  .band-right{
+    position:absolute;right:64px;top:22px;z-index:5;text-align:right;
+    font:700 14px/1.55 var(--mono);letter-spacing:.18em;color:var(--ink);
+  }
+  .band-right b{font-size:23px;letter-spacing:.06em}
+  .band-right .rule{display:inline-block;width:64px;height:4px;background:var(--ink);margin-bottom:6px}
+
+  /* ── 左上元数据块 ── */
+  .meta-block{position:absolute;left:72px;top:172px;z-index:6;width:240px}
+  .meta-id{font:900 28px/1 var(--mono);letter-spacing:.02em;color:#2B2B2B}
+  .meta-sub{font:700 12px/1 var(--mono);letter-spacing:.22em;color:#6C6C6A;margin-top:8px}
+  .meta-lines{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+  .meta-lines i{display:block;height:4px;background:#BDBDB9}
+  .meta-lines i:nth-child(1){width:150px}
+  .meta-lines i:nth-child(2){width:118px}
+  .meta-lines i:nth-child(3){width:164px}
+  .meta-lines i:nth-child(4){width:92px}
+  .meta-lines i:nth-child(5){width:136px}
+  .meta-code{margin-top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+  .barcode{display:flex;align-items:flex-end;gap:2px;height:30px}
+  .barcode i{display:block;height:30px;background:#2B2B2B}
+  .meta-code span{font:700 10.5px/1 var(--mono);letter-spacing:.14em;color:#6C6C6A;padding-bottom:1px}
+  .crosshair{position:absolute;left:300px;top:180px;z-index:6;opacity:.55}
+
+  /* ── 中央主视觉区（占位 / 可整块替换） ── */
+  .art{
+    position:absolute;left:0;top:232px;width:1080px;height:946px;z-index:2;
+  }
+  .art svg{display:block;width:100%;height:100%}
+  .art-img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;z-index:3}
+  .art-slot{
+    position:absolute;left:176px;top:42px;width:728px;height:786px;z-index:4;
+    border:3px dashed rgba(15,15,15,.55);border-radius:2px;pointer-events:none;
+  }
+  .art-slot::before,.art-slot::after{
+    content:"";position:absolute;width:38px;height:38px;border:6px solid var(--ink);
+  }
+  .art-slot::before{left:-11px;top:-11px;border-right:none;border-bottom:none}
+  .art-slot::after{right:-11px;bottom:-11px;border-left:none;border-top:none}
+  .art-slot-tag{
+    position:absolute;left:50%;bottom:16px;transform:translateX(-50%);
+    background:var(--ink);color:#fff;padding:9px 18px 10px 18px;white-space:nowrap;
+    font:700 16px/1 var(--mono);letter-spacing:.16em;z-index:5;
+  }
+  .art-slot-tag b{color:var(--signal);font-weight:700}
+  .art-caption{
+    position:absolute;right:58px;top:42px;z-index:5;writing-mode:vertical-rl;
+    font:700 14px/1 var(--mono);letter-spacing:.32em;color:#6C6C6A;
+  }
+  .art-index{
+    position:absolute;left:66px;bottom:16px;z-index:5;
+    font:700 14px/1 var(--mono);letter-spacing:.22em;color:#57575A;
+  }
+
+  /* ── 四格信息条 ── */
+  .tiles{
+    position:absolute;left:64px;top:1194px;width:952px;height:130px;z-index:6;
+    display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;
+  }
+  .tile{position:relative;overflow:hidden;background:#1D1D1F;color:#F4F4F2}
+  .tile.num{padding:16px 0 0 22px}
+  .tile.num .no{font:900 58px/0.9 var(--en);letter-spacing:.01em;color:#F4F4F1}
+  .tile.num .en{font:700 14px/1 var(--mono);letter-spacing:.06em;color:#A9A9A6;margin-top:9px}
+  .tile.num .cn{font:700 27px/1 var(--cjk);letter-spacing:.06em;color:#FFFFFF;margin-top:7px}
+  .tile.num::after{ /* 右下角小黄块 */
+    content:"";position:absolute;right:0;bottom:0;width:16px;height:16px;background:var(--signal);
+  }
+  .tile.pic{background:#222}
+  .tile.pic .ph{position:absolute;inset:0;background:linear-gradient(135deg,#3A3F45 0%,#23262B 45%,#5B1B22 100%)}
+  .tile.pic.alt .ph{background:linear-gradient(135deg,#2F3A4A 0%,#1F2733 45%,#2E6FA8 100%)}
+  .tile.pic .ph::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.22) 1.6px,transparent 1.8px);
+    background-size:7px 7px;
+    -webkit-mask-image:linear-gradient(120deg,transparent 20%,#000 100%);
+            mask-image:linear-gradient(120deg,transparent 20%,#000 100%);
+  }
+  .tile.pic .slash{position:absolute;inset:0;background:linear-gradient(118deg,transparent 0 52%,rgba(255,255,255,.14) 52% 60%,transparent 60%)}
+  .tile.pic .ph-tag{position:absolute;left:14px;bottom:12px;font:700 12px/1 var(--mono);letter-spacing:.18em;color:rgba(255,255,255,.85)}
+  .tile.pic .ph-idx{position:absolute;right:12px;top:10px;font:900 30px/1 var(--en);color:rgba(255,255,255,.9)}
+
+  /* ── 灰条 + 黄条 ── */
+  .tagbar{position:absolute;left:64px;top:1338px;width:952px;height:44px;z-index:6;display:flex;background:#8E8E90}
+  .tagbar .tag{
+    width:196px;background:#4B4B4D;color:#fff;display:flex;align-items:center;justify-content:center;
+    font:700 24px/1 var(--cjk);letter-spacing:.12em;
+  }
+  .tagbar .rest{flex:1;display:flex;align-items:center;padding-left:22px;font:700 13px/1 var(--mono);letter-spacing:.2em;color:#F2F2F0}
+  .yellowline{position:absolute;left:64px;top:1386px;width:952px;height:11px;z-index:6;background:var(--signal)}
+
+  /* ── 姓名行 ── */
+  .namerow{position:absolute;left:64px;top:1404px;width:952px;height:110px;z-index:6;display:flex;align-items:center}
+  .brk{font:300 104px/1 var(--cjk);color:#3B3B3B;transform:translateY(-6px);user-select:none}
+  .brk.l{margin-right:16px}
+  .brk.r{margin-left:12px}
+  .name-cn{font:900 96px/1 var(--cjk);letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+  .class-icon{
+    width:84px;height:84px;background:var(--ink);margin-left:24px;flex:none;position:relative;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .class-icon::after{content:"";position:absolute;right:-10px;top:-10px;width:16px;height:16px;background:var(--signal)}
+  .class-icon svg{width:62px;height:62px}
+  .page-no{margin-left:auto;font:500 42px/1 var(--mono);letter-spacing:.08em;color:var(--gray);padding-right:6px}
+
+  /* ── 英文名 / 台词 / 正文 ── */
+  .callsign{position:absolute;left:98px;top:1522px;z-index:6;display:flex;align-items:center;gap:16px}
+  .callsign .dash{width:30px;height:7px;background:#9A9A9C}
+  .callsign .en{font:600 22px/1 var(--mono);letter-spacing:.28em;color:#7D7D7F}
+  .quote{
+    position:absolute;left:128px;top:1562px;z-index:6;
+    font:500 36px/1.4 var(--cjk);letter-spacing:.04em;color:#161616;
+  }
+  .bio{
+    position:absolute;left:128px;top:1632px;width:800px;z-index:6;
+    font:400 26.5px/1.8 var(--cjk);letter-spacing:.025em;color:#1B1B1B;
+  }
+  .bio p{margin:0 0 10px 0;text-align:justify}
+  .bio b{font-weight:700}
+  .bio .hl{background:linear-gradient(transparent 62%,var(--signal) 62% 94%,transparent 94%);padding:0 2px}
+
+  /* 右侧竖条 + 底部角标 + 页脚 */
+  .side-bar{position:absolute;right:72px;top:1520px;width:7px;height:296px;background:#9C9C9E;z-index:6}
+  .side-bar::before{content:"";position:absolute;left:-3px;top:0;width:13px;height:13px;background:var(--ink)}
+  .corner-l{position:absolute;left:94px;top:1802px;z-index:6;opacity:.75}
+  .foot{
+    position:absolute;left:64px;right:64px;bottom:24px;z-index:6;
+    display:flex;justify-content:space-between;align-items:flex-end;
+    font:700 12.5px/1.6 var(--mono);letter-spacing:.18em;color:#6A6A6C;
+  }
+  .foot .r{text-align:right}
+  .reg{
+    position:absolute;left:0;right:0;bottom:0;height:14px;z-index:8;display:flex;
+  }
+  .reg i{flex:1}
+  .reg i:nth-child(1){background:#F82CA9}
+  .reg i:nth-child(2){background:#5EFECF}
+  .reg i:nth-child(3){background:#FAFA3F}
+  .reg i:nth-child(4){background:#0F0F0F}
+  .top-hatch{
+    position:absolute;right:0;top:112px;width:124px;height:108px;z-index:3;opacity:.26;
+    background:repeating-linear-gradient(128deg,rgba(15,15,15,.7) 0 2px,transparent 2px 10px);
+    -webkit-mask-image:linear-gradient(200deg,#000 0,transparent 70%);
+            mask-image:linear-gradient(200deg,#000 0,transparent 70%);
+  }
+</style>
+</head>
+<body>
+<section class="stage" id="card">
+
+  <!-- 纸面质感 -->
+  <div class="paper-grid"></div>
+  <svg class="paper-noise" aria-hidden="true">
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#noise)"/>
+  </svg>
+  <div class="top-hatch" aria-hidden="true"></div>
+
+  <!-- 顶部黄色标题带（【替换 1】标题文字） -->
+  <div class="band"></div>
+  <div class="band-chip">ARKNIGHTS:ENDFIELD</div>
+  <h1 class="band-title">干员档案</h1>
+  <div class="band-right">
+    <div><span class="rule"></span></div>
+    <div>// OPERATOR FILE</div>
+    <div><b>NO. 009</b></div>
+  </div>
+
+  <!-- 左上元数据块 -->
+  <div class="meta-block">
+    <div class="meta-id">REF-009</div>
+    <div class="meta-sub">PROTOCOL / ARCHIVE</div>
+    <div class="meta-lines"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="meta-code">
+      <div class="barcode" aria-hidden="true">
+        <i style="width:3px"></i><i style="width:2px"></i><i style="width:5px"></i><i style="width:2px"></i><i style="width:2px"></i><i style="width:6px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:2px"></i><i style="width:5px"></i><i style="width:2px"></i><i style="width:2px"></i><i style="width:4px"></i><i style="width:2px"></i><i style="width:6px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:2px"></i>
+      </div>
+      <span>009-A / 2026</span>
+    </div>
+  </div>
+  <svg class="crosshair" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+    <g stroke="#0F0F0F" stroke-width="2.4" fill="none"><line x1="23" y1="2" x2="23" y2="44"/><line x1="2" y1="23" x2="44" y2="23"/><circle cx="23" cy="23" r="13"/></g>
+  </svg>
+
+  <!-- 【替换 2】主视觉区：下面是“碎片拼贴”占位图；换成自己的立绘时，
+       把 <svg class="art-fallback">…</svg> 与 .art-slot 一起删掉，换成
+       <img class="art-img" src="../assets/character.png" alt="">  -->
+  <div class="art">
+    <svg class="art-fallback" viewBox="0 0 1080 946" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-label="占位拼贴">
+      <defs>
+        <linearGradient id="shardDark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2B2C30"/><stop offset=".55" stop-color="#17181B"/><stop offset="1" stop-color="#0C0C0E"/>
+        </linearGradient>
+        <linearGradient id="shardRed" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#B62330"/><stop offset=".6" stop-color="#5E1219"/><stop offset="1" stop-color="#1E0202"/>
+        </linearGradient>
+        <linearGradient id="shardGray" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#E9E9E6"/><stop offset=".55" stop-color="#9C9EA1"/><stop offset="1" stop-color="#5A5B5E"/>
+        </linearGradient>
+        <linearGradient id="holoBlue" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#9FE0FF"/><stop offset=".5" stop-color="#3F8DE0"/><stop offset="1" stop-color="#0C2A5C"/>
+        </linearGradient>
+        <pattern id="half" width="9" height="9" patternUnits="userSpaceOnUse">
+          <circle cx="2.4" cy="2.4" r="2" fill="#0F0F0F" opacity=".55"/>
+        </pattern>
+        <pattern id="halfW" width="9" height="9" patternUnits="userSpaceOnUse">
+          <circle cx="2.4" cy="2.4" r="2" fill="#FFFFFF" opacity=".5"/>
+        </pattern>
+        <pattern id="hatchL" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="12" stroke="#0F0F0F" stroke-width="2.2" opacity=".33"/>
+        </pattern>
+      </defs>
+
+      <!-- 背景：淡黄楔形 + 细圆环 + 斜向延长线 -->
+      <polygon points="86,286 640,110 760,470 250,620" fill="#FFF15F" opacity=".85"/>
+      <polygon points="640,110 760,470 930,360 870,170" fill="#F6EF73" opacity=".55"/>
+      <g fill="none" stroke="#0F0F0F" stroke-width="1.6" opacity=".22">
+        <circle cx="640" cy="500" r="300"/><circle cx="640" cy="500" r="356" stroke-dasharray="3 10"/>
+        <circle cx="640" cy="500" r="212"/>
+        <line x1="40" y1="700" x2="1040" y2="150"/><line x1="120" y1="860" x2="1000" y2="330"/>
+      </g>
+      <!-- 细十字准星 -->
+      <g stroke="#0F0F0F" stroke-width="2" opacity=".5">
+        <line x1="905" y1="72" x2="905" y2="104"/><line x1="889" y1="88" x2="921" y2="88"/>
+        <line x1="118" y1="600" x2="118" y2="628"/><line x1="104" y1="614" x2="132" y2="614"/>
+      </g>
+
+      <!-- 后层：红色大碎片 -->
+      <polygon points="588,178 792,112 868,330 742,436 606,362" fill="url(#shardRed)"/>
+      <polygon points="588,178 606,362 520,300" fill="#87121D"/>
+      <!-- 灰白立柱 -->
+      <polygon points="236,300 356,262 384,620 268,668" fill="url(#shardGray)"/>
+      <polygon points="356,262 420,292 444,626 384,620" fill="#6C6E72"/>
+      <polygon points="236,300 268,668 214,620 196,356" fill="#C7C8C6"/>
+      <polygon points="236,300 356,262 420,292 286,336" fill="#F4F4F1"/>
+      <!-- 斜线阴影面 -->
+      <polygon points="384,620 444,626 420,720 350,700" fill="url(#hatchL)"/>
+
+      <!-- 黑色主碎片群（放射状） -->
+      <polygon points="470,420 610,300 790,352 712,512 540,560" fill="url(#shardDark)"/>
+      <polygon points="610,300 790,352 742,442 600,392" fill="#2F3034"/>
+      <polygon points="470,420 540,560 448,640 404,512" fill="#101114"/>
+      <polygon points="330,470 470,420 540,560 402,660 300,590" fill="#1B1C20"/>
+      <polygon points="300,590 402,660 352,760 246,690" fill="#0E0F12"/>
+      <polygon points="520,600 700,520 820,590 640,700 560,672" fill="#222327"/>
+      <polygon points="700,520 820,590 884,520 760,470" fill="#3B3D42"/>
+      <polygon points="560,672 640,700 600,772 520,730" fill="url(#shardDark)"/>
+      <!-- 碎片上的白色高光切片 -->
+      <polygon points="520,472 640,392 664,404 546,486" fill="#F2F2EF" opacity=".92"/>
+      <polygon points="446,560 520,512 534,528 462,578" fill="#DADAD7" opacity=".85"/>
+      <polygon points="724,540 790,516 800,532 734,556" fill="#F2F2EF" opacity=".8"/>
+      <!-- 左侧飘散小碎片 -->
+      <polygon points="158,430 228,398 244,436 176,470" fill="#17181B"/>
+      <polygon points="128,520 176,498 188,524 140,548" fill="#2C2D31"/>
+      <polygon points="860,420 910,398 924,430 874,452" fill="#17181B"/>
+      <polygon points="806,668 848,650 860,678 818,696" fill="#101114"/>
+      <polygon points="196,742 250,720 262,752 208,774" fill="#3B3D42"/>
+      <!-- 黑色半调圆 -->
+      <circle cx="868" cy="262" r="86" fill="url(#half)"/>
+      <circle cx="868" cy="262" r="86" fill="none" stroke="#0F0F0F" stroke-width="3"/>
+      <circle cx="868" cy="262" r="54" fill="url(#half)" opacity=".8"/>
+      <!-- 全息蓝：电光折线 + 切片 -->
+      <polyline points="560,700 636,612 668,656 742,556 790,590 850,486" fill="none" stroke="#7FD4FF" stroke-width="14" stroke-linejoin="miter" stroke-linecap="square" opacity=".9"/>
+      <polyline points="560,700 636,612 668,656 742,556 790,590 850,486" fill="none" stroke="#2F7FE0" stroke-width="6" stroke-linejoin="miter" stroke-linecap="square"/>
+      <polygon points="628,548 690,510 708,548 648,590" fill="url(#holoBlue)"/>
+      <polygon points="700,430 748,398 764,430 716,462" fill="url(#holoBlue)" opacity=".85"/>
+      <polygon points="392,690 440,660 458,704 410,736" fill="url(#holoBlue)" opacity=".8"/>
+      <!-- 右上白色半调团 + 白色细圆 -->
+      <circle cx="760" cy="214" r="120" fill="url(#halfW)" opacity=".55"/>
+      <circle cx="640" cy="176" r="74" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".8"/>
+      <!-- 右下黄色三角 -->
+      <polygon points="760,800 992,742 912,896" fill="#FFF15F"/>
+      <polygon points="760,800 992,742 940,806" fill="#F4E118"/>
+      <!-- 横贯的黑色细标注线 + 端点 -->
+      <line x1="64" y1="706" x2="1016" y2="706" stroke="#0F0F0F" stroke-width="2.4"/>
+      <circle cx="64" cy="706" r="8" fill="#0F0F0F"/><circle cx="1016" cy="706" r="8" fill="#0F0F0F"/>
+      <!-- 撕纸白边（拼贴底衬） -->
+      <polygon points="0,900 240,878 470,902 720,872 1080,896 1080,946 0,946" fill="#F3F3F0"/>
+      <polyline points="0,900 240,878 470,902 720,872 1080,896" fill="none" stroke="#0F0F0F" stroke-width="2.5" stroke-dasharray="16 8" opacity=".55"/>
+    </svg>
+
+    <!-- 占位虚线框 + 提示标签（放入真实立绘后删除本块） -->
+    <div class="art-slot"></div>
+    <div class="art-slot-tag">▣ ART SLOT&nbsp;&nbsp;— 替换为立绘 <b>/ KEY VISUAL</b></div>
+    <div class="art-caption">// ARKNIGHTS:ENDFIELD — ARCHIVE 009</div>
+    <div class="art-index">FIG. A-01&nbsp;//&nbsp;KV</div>
+  </div>
+
+  <!-- 【替换 3】四格信息条：图片格 / 编号格 交替 -->
+  <div class="tiles">
+    <div class="tile pic">
+      <div class="ph"></div><div class="slash"></div>
+      <div class="ph-tag">IMG // A</div><div class="ph-idx">A1</div>
+    </div>
+    <div class="tile num">
+      <div class="no">01</div>
+      <div class="en">// VANGUARD</div>
+      <div class="cn">先锋</div>
+    </div>
+    <div class="tile pic alt">
+      <div class="ph"></div><div class="slash"></div>
+      <div class="ph-tag">IMG // B</div><div class="ph-idx">B2</div>
+    </div>
+    <div class="tile num">
+      <div class="no">02</div>
+      <div class="en">// CASTER</div>
+      <div class="cn">术师</div>
+    </div>
+  </div>
+
+  <!-- 灰条 + 黄条 -->
+  <div class="tagbar">
+    <div class="tag">终末地工业</div>
+    <div class="rest">// AFFILIATION&nbsp;&nbsp;·&nbsp;&nbsp;SECTOR 04&nbsp;&nbsp;·&nbsp;&nbsp;STATUS: ACTIVE</div>
+  </div>
+  <div class="yellowline"></div>
+
+  <!-- 【替换 4】姓名行 -->
+  <div class="namerow">
+    <span class="brk l">[</span>
+    <span class="name-cn">角色代号</span>
+    <span class="brk r">]</span>
+    <div class="class-icon" title="职业图标（占位）">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter">
+        <line x1="14" y1="50" x2="50" y2="14"/>
+        <line x1="14" y1="50" x2="14" y2="36"/><line x1="14" y1="50" x2="28" y2="50"/>
+        <line x1="36" y1="28" x2="50" y2="14" stroke="#FFFF0E"/>
+        <circle cx="40" cy="24" r="5" stroke="#FFFF0E"/>
+      </svg>
+    </div>
+    <div class="page-no">10 / 15</div>
+  </div>
+
+  <!-- 英文名 / 台词 / 正文 -->
+  <div class="callsign">
+    <span class="dash"></span>
+    <span class="en">CODENAME&nbsp;//&nbsp;PLACEHOLDER</span>
+  </div>
+  <div class="quote">“在此写一句角色台词或口号！”</div>
+  <div class="bio">
+    <p>填写档案正文第一段。交代所属机构、职责范围与当前状态，语气冷静、公文化，像一份内部人事记录。</p>
+    <p>第二段补充外勤记录、战斗风格或主线线索。可用<span class="hl">「协议」</span>「蚀像」等专有名词，句末标点保持统一。</p>
+  </div>
+
+  <div class="side-bar" aria-hidden="true"></div>
+  <svg class="corner-l" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 30 V12 H22" fill="none" stroke="#0F0F0F" stroke-width="6"/></svg>
+
+  <div class="foot">
+    <div>© 2026 FIELD NOTES — TEMPLATE v1.0<br>FAN-MADE STYLE STUDY / NOT AFFILIATED WITH HYPERGRYPH</div>
+    <div class="r">OPERATOR ARCHIVE&nbsp;//&nbsp;PAGE 01<br>SHEET 1080 × 1920&nbsp;·&nbsp;INK + SPOT Y14C</div>
+  </div>
+
+  <!-- 套准色条 -->
+  <div class="reg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</section>
+</body>
+</html>

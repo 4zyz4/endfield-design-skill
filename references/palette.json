@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "name": "Endfield Graphic Design Palette",
+    "description": "终末地平面设计色板：由 789 张官方/社区图（2026 年 9 个相册）像素统计 + 代表作取样归纳。所有 hex 为 sRGB。",
+    "sample_size": 798,
+    "analyzed_images": 789,
+    "rule": "中性色占画面 85% 以上；每个版面只选 1 个主题强调色（默认信号黄），强调色面积控制在 5%–15%。"
+  },
+  "core": {
+    "ink-950": "#0A0A0A",
+    "ink-900": "#0F0F0F",
+    "ink-800": "#1A1A1A",
+    "charcoal-700": "#2C2B2A",
+    "slate-600": "#404040",
+    "slate-500": "#525252",
+    "gray-500": "#808282",
+    "gray-400": "#A3A5A3",
+    "gray-300": "#D0D1CF",
+    "paper-200": "#E8E8E5",
+    "paper-100": "#F2F2F0",
+    "paper-50": "#F8F8F6",
+    "white": "#FFFFFF"
+  },
+  "accents": {
+    "signal-yellow": {
+      "name": "信号黄 Signal Yellow",
+      "role": "默认主强调色：标题带、警示条、HUD 高亮、选中状态",
+      "swatches": {
+        "signal-500": "#FFFF0E",
+        "signal-450": "#F4E118",
+        "signal-400": "#FFFD3E",
+        "signal-300": "#FFF15F",
+        "signal-200": "#F6EF73",
+        "signal-login": "#FAEE3A",
+        "hazard-stripe": "#F2DF16"
+      },
+      "usage": "纯黄大色块 + 纯黑 900 字重标题；大面积可用 #FFF15F/#F6EF73 柔化，小面积点缀用 #FFFF0E 最刺眼。"
+    },
+    "contingency-red": {
+      "name": "危机红 Contingency Red",
+      "role": "S2/S3 暗色警戒、危机合约、限定/紧急事件",
+      "swatches": {
+        "red-500": "#EA0737",
+        "red-600": "#C7222F",
+        "red-700": "#A62129",
+        "red-800": "#87121D",
+        "red-900": "#680612",
+        "red-950": "#1E0202"
+      },
+      "usage": "纯黑/深红底 (#0A0A0A–#1E0202) + 红光晕 (#EA0737) + 白色主字；红色只做发光、底纹大字、三角符号。"
+    },
+    "ink-gold": {
+      "name": "墨金 Ink & Gold",
+      "role": "S5 东方/国风/水墨主题",
+      "swatches": {
+        "gold-600": "#B8963F",
+        "gold-500": "#DBC17B",
+        "gold-400": "#E2C880",
+        "gold-300": "#F0E4D4",
+        "ultramarine-500": "#295ED9",
+        "ultramarine-400": "#4489DC",
+        "indigo-700": "#252674"
+      },
+      "usage": "宣纸白/米白底 + 墨黑书法大字 + 金箔质感 (#DBC17B→#E2C880) + 群青/靛蓝点阵或色条作冷对比。"
+    },
+    "playful-orange": {
+      "name": "活力橙 Playful Orange",
+      "role": "S6 综艺/庆典/版本前瞻等轻松主题",
+      "swatches": {
+        "orange-500": "#FF8702",
+        "orange-400": "#FC8D00",
+        "sand-300": "#EBBB6B",
+        "purple-500": "#774DDD",
+        "purple-400": "#895BDB",
+        "mint-400": "#55D9D4"
+      },
+      "usage": "橙黄渐变流体底 + 紫/薄荷/粉撞色贴纸字，允许 4–5 色同时出现，但仍保留黑色粗条承载白色主标题。"
+    },
+    "holo-ice": {
+      "name": "冷青冰蓝 Holo / Ice Blue",
+      "role": "S4 故障拼贴、S7 清冷/春季/雪景/水主题、全息质感",
+      "swatches": {
+        "ice-300": "#73A7E3",
+        "ice-400": "#69A7C9",
+        "azure-500": "#477AC3",
+        "azure-700": "#16457A",
+        "navy-900": "#042761",
+        "cyan-400": "#55D9D4",
+        "cyan-300": "#5EFECF"
+      },
+      "usage": "白/灰底上放电光蓝描边和碎玻璃，或深蓝底 (#042761–#16457A) 配冰蓝高光；做全息/故障时与品红、青色错位叠加。"
+    }
+  },
+  "utility": {
+    "registration-strip": ["#F82CA9", "#5EFECF", "#FAFA3F", "#0F0F0F"],
+    "registration-strip-desc": "版面底边/边角的印刷套准色条：品红、薄荷青、黄、黑，四色等宽，高 8–14px 或 40–60px 方块。",
+    "gradient-examples": {
+      "yellow-glow": "linear-gradient(180deg, #FFF15F 0%, #FFFF0E 45%, #F4E118 100%)",
+      "paper-base": "linear-gradient(180deg, #F8F8F6 0%, #ECECEA 100%)",
+      "terminal-bg": "radial-gradient(120% 90% at 50% 40%, #17140F 0%, #0A0A0A 60%, #050505 100%)",
+      "amber-hex": "linear-gradient(160deg, rgba(200,130,30,.55), rgba(107,62,12,.30))",
+      "orange-fluid": "radial-gradient(80% 120% at 20% 10%, #FFB03A 0%, #FF8702 45%, #F26A00 100%)"
+    }
+  },
+  "measured": {
+    "luminance": {
+      "dark_mean_lum_lt_70": 195,
+      "mid_70_150": 286,
+      "light_gte_150": 308,
+      "note": "亮底与暗底几乎 60:40；任何主题先决定“白纸”还是“黑屏”基底。"
+    },
+    "chroma": {
+      "median_mean_saturation": 0.133,
+      "median_vivid_pixel_share": 0.066,
+      "mean_vivid_pixel_share": 0.119,
+      "images_vivid_below_3pct": 236,
+      "images_vivid_below_1pct": 131,
+      "note": "绝大多数画面 ≥85% 区域为无彩色；高饱和只给一个主角。"
+    },
+    "vivid_hue_distribution_pct": {
+      "orange": 29.3,
+      "red": 23.9,
+      "yellow": 12.3,
+      "rose": 10.3,
+      "cyan": 8.6,
+      "azure": 8.1,
+      "teal_green": 4.8,
+      "blue": 2.1,
+      "magenta": 0.7,
+      "violet": 0.7
+    },
+    "aspect_ratio": {
+      "wide_1.6_3": 405,
+      "landscape_1.2_1.6": 179,
+      "portrait_0.4_0.85": 74,
+      "tall_lt_0.4": 125,
+      "squareish_0.85_1.2": 6,
+      "common_resolutions": ["2800x1752", "3440x1440", "1920x1080", "3840x2160", "1280x720", "1600x900", "1080x1920"]
+    }
+  }
+}

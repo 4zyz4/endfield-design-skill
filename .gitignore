@@ -1,0 +1,19 @@
+# Downloaded reference library and research artifacts — never commit these.
+library/
+sheets/
+cells/
+color_stats.json
+
+# Render output
+out*.png
+*.part
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
